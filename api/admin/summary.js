@@ -1,0 +1,2 @@
+import {json,method,auth,env,rows} from "../_lib.js";
+export default async function(req,res){if(!method(req,res,"GET"))return;if(!auth(req,env("ADMIN_TOKEN")))return json(res,401,{error:"Unauthorized"});try{return json(res,200,{orders:(await rows("Orders")).slice(-100).reverse(),jobs:(await rows("Jobs")).slice(-100).reverse(),vouchers:await rows("Vouchers")})}catch(e){return json(res,500,{error:e.message})}}

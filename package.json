@@ -1,0 +1,15 @@
+{
+  "name": "corelynk-hotspot",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vercel dev"
+  },
+  "dependencies": {
+    "googleapis": "^144.0.0"
+  },
+  "devDependencies": {
+    "vercel": "^39.2.0"
+  }
+}

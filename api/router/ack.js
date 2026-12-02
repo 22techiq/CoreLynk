@@ -1,0 +1,2 @@
+import {json,method,auth,env,patch} from "../_lib.js";
+export default async function(req,res){if(!method(req,res))return;if(!auth(req,env("ROUTER_TOKEN")))return json(res,401,{error:"Unauthorized"});try{const {jobId,status,message=""}=req.body||{};if(!jobId||!["DONE","ERROR"].includes(status))return json(res,400,{error:"Invalid acknowledgement"});const ok=await patch("Jobs","job_id",jobId,{status,delivered_at:new Date().toISOString(),router_message:String(message).slice(0,250)});return json(res,ok?200:404,{updated:ok})}catch(e){return json(res,500,{error:e.message})}}

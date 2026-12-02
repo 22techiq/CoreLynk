@@ -1,0 +1,2 @@
+import {json,method,auth,env,rows} from "../_lib.js";
+export default async function(req,res){if(!method(req,res,"GET"))return;if(!auth(req,env("ROUTER_TOKEN")))return json(res,401,{error:"Unauthorized"});try{const jobs=(await rows("Jobs")).filter(x=>x.status==="QUEUED").slice(0,10);return json(res,200,{jobs:jobs.map(x=>({jobId:x.job_id,username:x.username,password:x.password,profile:x.profile,limitUptime:x.limit_uptime}))})}catch(e){return json(res,500,{error:e.message})}}

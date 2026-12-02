@@ -1,0 +1,2 @@
+import {json,method,rows} from "./_lib.js";
+export default async function(req,res){if(!method(req,res,"GET"))return;try{const packages=(await rows("Packages")).filter(x=>["true","1"].includes(String(x.active).toLowerCase())).map(x=>({id:x.package_id,name:x.name,amount:Number(x.amount),currency:x.currency||"KES",durationSeconds:Number(x.duration_seconds)}));return json(res,200,{packages,hotspot:process.env.HOTSPOT_NAME||"CoreLynk Hotspot"})}catch(e){return json(res,500,{error:e.message})}}
